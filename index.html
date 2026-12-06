@@ -402,7 +402,7 @@
   <header>
     <div class="title-wrap">
       <h1>💳 봉자 님 스마트 가계부</h1>
-      <p>기준: 2026-11-01 ~ 12-03 21:05 메일함 정산 + 직접 입력 지출</p>
+      <p>기준: 2026-11-01 ~ 12-06 20:10 메일함 정산 + 직접 입력 지출</p>
     </div>
     <div class="month-switch" role="tablist">
       <button class="month-btn active" data-period="2026-12">12월</button>
@@ -557,7 +557,9 @@
 
 <script>
 const BASE_TX = [
-  // 12월 (6건)
+  // 12월 (8건)
+  {id:"12-08", date:"2026-12-05", time:"22:48", title:"컬리 — 장보기 9종 (샛별배송)", merchant:"컬리", cat:"식품·배달", method:"네이버페이", amt:51126},
+  {id:"12-07", date:"2026-12-03", time:"12:00", title:"Apple iCloud+ 2TB 월간", merchant:"Apple 구독", cat:"구독·디지털", method:"현대카드(Apple)", amt:11100},
   {id:"12-06", date:"2026-12-03", time:"11:30", title:"쿠팡 — 차돌짬뽕·연유찐빵튀김(6p)", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(쿠페이)", amt:22000},
   {id:"12-05", date:"2026-12-02", time:"20:37", title:"쿠팡 — 마늘똥집·대파삼겹말이꼬치·닭염통꼬치", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(쿠페이)", amt:29900},
   {id:"12-04", date:"2026-12-02", time:"11:16", title:"쿠팡 — 봉골레 파스타 미니필라프", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(쿠페이)", amt:17900},
@@ -633,8 +635,8 @@ const WEEK_BUCKETS = [
   {lbl:"11월 1주", sub:"11/1~11/8", start:"2026-11-01", end:"2026-11-08"},
   {lbl:"11월 2주", sub:"11/9~11/15", start:"2026-11-09", end:"2026-11-15"},
   {lbl:"11월 3주", sub:"11/16~11/22", start:"2026-11-16", end:"2026-11-22"},
-  {lbl:"11월 4주", sub:"11/23~11/30", start:"2026-11-23", end:"2026-11-30"},
-  {lbl:"12월 1주", sub:"12/1~12/7", start:"2026-12-01", end:"2026-12-07", cur:true}
+  {lbl:"11월 4주", sub:"11/23~11/29", start:"2026-11-23", end:"2026-11-29"},
+  {lbl:"12월 1주", sub:"11/30~12/6", start:"2026-11-30", end:"2026-12-06", cur:true}
 ];
 
 const won = n => Number(n).toLocaleString("ko-KR") + "원";
@@ -673,7 +675,7 @@ function renderKPIs(txs) {
   const maxTx = posTx.reduce((m, t) => t.amt > m.amt ? t : m, {amt:0, title:"-"});
 
   let compText = "";
-  if (currentPeriod === "2026-12") compText = "11월 동기간(1~2일) 39,730원 대비 +31,960원";
+  if (currentPeriod === "2026-12") compText = "12/6까지 누적 · 11월 전체 1,212,315원의 12.9%";
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
