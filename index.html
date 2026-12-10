@@ -402,7 +402,7 @@
   <header>
     <div class="title-wrap">
       <h1>💳 봉자 님 스마트 가계부</h1>
-      <p>기준: 2026-11-01 ~ 12-10 17:51 메일함 정산 + 직접 입력 지출</p>
+      <p>기준: 2026-11-01 ~ 12-11 06:34 메일함 정산 + 직접 입력 지출</p>
     </div>
     <div class="month-switch" role="tablist">
       <button class="month-btn active" data-period="2026-12">12월</button>
@@ -557,7 +557,8 @@
 
 <script>
 const BASE_TX = [
-  // 12월 (13건)
+  // 12월 (14건)
+  {id:"12-14", date:"2026-12-10", time:"21:46", title:"쿠팡이츠 — 해장 와퍼·리얼 어니언링R·코울슬로", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KCP)", amt:20100},
   {id:"12-13", date:"2026-12-10", time:"10:48", title:"쿠팡이츠 — 크림봉골레 파스타", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KCP)", amt:12000},
   {id:"12-12", date:"2026-12-09", time:"11:37", title:"쿠팡 — 나혼자셋트9 (차돌짬뽕+탕수육+캔355ml)", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KICC)", amt:25000},
   {id:"12-11", date:"2026-12-08", time:"20:55", title:"쿠팡 — 마늘듬뿍육회 [연어한접시]", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KICC)", amt:41800},
@@ -681,7 +682,7 @@ function renderKPIs(txs) {
   const maxTx = posTx.reduce((m, t) => t.amt > m.amt ? t : m, {amt:0, title:"-"});
 
   let compText = "";
-  if (currentPeriod === "2026-12") compText = `12/10 17:51까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
+  if (currentPeriod === "2026-12") compText = `12/11 06:34까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
@@ -801,7 +802,7 @@ function renderInsights(txs) {
     </div>
     <div class="insight-box">
       <strong>🎁 현금 유출 0원 결제 (집계 제외)</strong>
-      12/06 라라스윗 29,900원은 네이버페이 포인트 전액 결제, 12/09 네이버 웹툰 «일진담당일진» 210화는 쿠키 3개로 결제했어요.
+      12/06 라라스윗 29,900원·12/10 18:48 네이버페이 40,900원은 포인트 전액 결제, 12/09 네이버 웹툰 «일진담당일진» 210화는 쿠키 3개로 결제했어요.
     </div>
   `;
 }
@@ -919,7 +920,7 @@ document.getElementById("budgetInput").addEventListener("change", e => {
 document.getElementById("searchInput").addEventListener("input", () => renderList(getFilteredByPeriod()));
 document.getElementById("catFilter").addEventListener("change", () => renderList(getFilteredByPeriod()));
 
-document.getElementById("addDate").value = "2026-12-10";
+document.getElementById("addDate").value = "2026-12-11";
 document.getElementById("addForm").addEventListener("submit", e => {
   e.preventDefault();
   const date = document.getElementById("addDate").value;
