@@ -389,7 +389,7 @@
     font-weight: 800;
     letter-spacing: -0.7px;
     font-variant-numeric: tabular-nums;
-    width: 7.6ch;
+    width: 9.2ch;
     text-align: right;
     min-width: 0;
     padding: 0;
@@ -888,7 +888,7 @@
         </div>
         <div class="budget-line">
           <div class="budget-edit">
-            <input type="number" id="budgetInput" class="budget-input" step="10000" min="0" inputmode="numeric" aria-label="월간 목표 예산">
+            <input type="text" id="budgetInput" class="budget-input" inputmode="numeric" autocomplete="off" aria-label="월간 목표 예산">
             <span class="won-suffix">원</span>
           </div>
           <span class="budget-remain" id="budgetHint"></span>
@@ -1219,7 +1219,7 @@ function renderKPIs(txs) {
     maxTx.title.length > 20 ? maxTx.title.slice(0, 20) + "…" : maxTx.title;
 
   const budget = getBudget();
-  document.getElementById("budgetInput").value = budget;
+  document.getElementById("budgetInput").value = num(budget);
   const pct = budget > 0 ? Math.round((net / budget) * 100) : 0;
   const badge = document.getElementById("budgetPctBadge");
   badge.textContent = pct + "% 사용";
@@ -1425,8 +1425,14 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
+document.getElementById("budgetInput").addEventListener("input", e => {
+  const digits = e.target.value.replace(/[^0-9]/g, "").slice(0, 9);
+  e.target.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+});
+
 document.getElementById("budgetInput").addEventListener("change", e => {
-  const val = Math.max(0, Number(e.target.value) || 0);
+  const digits = e.target.value.replace(/[^0-9]/g, "");
+  const val = Math.max(0, Number(digits) || 0);
   localStorage.setItem("budget_" + currentPeriod, String(val));
   renderKPIs(getFilteredByPeriod());
 });
