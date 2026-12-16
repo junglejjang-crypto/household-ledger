@@ -3,452 +3,924 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FB">
 <title>💳 봉자 님 스마트 가계부</title>
 <style>
   :root {
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --text: #191f28;
-    --muted: #6b7684;
-    --line: #e5e8eb;
-    --accent: #3182f6;
-    --accent-soft: #e8f3ff;
-    --green: #00b47d;
-    --green-soft: #e6f9f3;
-    --orange: #f59e0b;
-    --orange-soft: #fef3c7;
-    --red: #f04452;
-    --red-soft: #fdecee;
-    --purple: #7c3aed;
-    --purple-soft: #f3e8ff;
-    --shadow: 0 2px 10px rgba(0,0,0,0.04);
+    --ink: #0d1526;
+    --ink-2: #33415a;
+    --muted: #78869a;
+    --hair: rgba(16,32,60,0.075);
+    --page: #f3f6fb;
+    --glass: rgba(255,255,255,0.72);
+    --glass-strong: rgba(255,255,255,0.86);
+    --glass-line: rgba(255,255,255,0.68);
+    --tile: rgba(255,255,255,0.80);
+    --track: rgba(120,140,170,0.16);
+    --seg: rgba(118,140,172,0.13);
+    --seg-on: #ffffff;
+    --blue: #0a84ff;
+    --blue-ink: #0a63c8;
+    --blue-soft: rgba(10,132,255,0.10);
+    --green: #00b48c;
+    --green-soft: rgba(0,180,140,0.12);
+    --amber: #e8901c;
+    --amber-soft: rgba(232,144,28,0.13);
+    --red: #ef4a5a;
+    --red-soft: rgba(239,74,90,0.11);
+    --violet: #7b61ff;
+    --violet-soft: rgba(123,97,255,0.12);
+    --shadow-tile: 0 8px 24px rgba(15,35,70,0.06), 0 1px 2px rgba(15,35,70,0.04);
+    --shadow-card: 0 6px 20px rgba(15,35,70,0.045), 0 1px 2px rgba(15,35,70,0.03);
+    --shadow-float: 0 14px 34px rgba(15,35,70,0.13);
+    --r-tile: 22px;
+    --r-card: 20px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #101216;
-      --card: #1b1f27;
-      --text: #f2f4f6;
-      --muted: #9aa4b2;
-      --line: #2a303c;
-      --accent: #4593fc;
-      --accent-soft: rgba(69,147,252,0.16);
-      --green: #10b981;
-      --green-soft: rgba(16,185,129,0.16);
-      --orange: #fbbf24;
-      --orange-soft: rgba(251,191,36,0.16);
-      --red: #f87171;
-      --red-soft: rgba(248,113,113,0.16);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167,139,250,0.16);
-      --shadow: 0 2px 12px rgba(0,0,0,0.28);
+      --ink: #f2f5fa;
+      --ink-2: #c6cedb;
+      --muted: #93a1b4;
+      --hair: rgba(255,255,255,0.09);
+      --page: #0b0f16;
+      --glass: rgba(20,25,34,0.72);
+      --glass-strong: rgba(28,34,45,0.80);
+      --glass-line: rgba(255,255,255,0.08);
+      --tile: rgba(255,255,255,0.055);
+      --track: rgba(255,255,255,0.10);
+      --seg: rgba(255,255,255,0.08);
+      --seg-on: rgba(255,255,255,0.16);
+      --blue: #4ea3ff;
+      --blue-ink: #7dbaff;
+      --blue-soft: rgba(78,163,255,0.16);
+      --green: #2ad3a6;
+      --green-soft: rgba(42,211,166,0.14);
+      --amber: #f7b64b;
+      --amber-soft: rgba(247,182,75,0.15);
+      --red: #ff7a86;
+      --red-soft: rgba(255,122,134,0.16);
+      --violet: #a992ff;
+      --violet-soft: rgba(169,146,255,0.16);
+      --shadow-tile: 0 10px 26px rgba(0,0,0,0.34);
+      --shadow-card: 0 8px 22px rgba(0,0,0,0.28);
+      --shadow-float: 0 16px 36px rgba(0,0,0,0.44);
     }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { background: var(--page); }
+
   body {
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
     line-height: 1.5;
+    letter-spacing: -0.1px;
     padding: 16px 14px 40px;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
   }
-  .container {
-    max-width: 1080px;
-    margin: 0 auto;
+  /* soft iOS mesh backdrop, fixed so it does not travel with the scroll */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(760px 520px at 88% -6%, rgba(126,175,255,0.40), transparent 62%),
+      radial-gradient(620px 460px at -12% 4%, rgba(146,214,255,0.34), transparent 62%),
+      radial-gradient(700px 620px at 52% 106%, rgba(188,176,255,0.26), transparent 64%),
+      linear-gradient(180deg, #f6f8fd 0%, #eef3fb 46%, #e8eff9 100%);
   }
-  header {
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background:
+        radial-gradient(760px 520px at 88% -6%, rgba(38,88,180,0.42), transparent 62%),
+        radial-gradient(620px 460px at -12% 4%, rgba(20,90,140,0.34), transparent 62%),
+        radial-gradient(700px 620px at 52% 106%, rgba(86,66,170,0.28), transparent 64%),
+        linear-gradient(180deg, #0c1018 0%, #0b1017 50%, #0a0e15 100%);
+    }
+  }
+
+  .container { max-width: 1040px; margin: 0 auto; }
+
+  /* ---------- iOS glass chrome (sticky header + segmented controls) ---------- */
+  .chrome {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    margin: -16px -14px 16px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 12px;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--glass-line);
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 10px 30px rgba(15,35,70,0.07);
+  }
+  .chrome-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 14px;
   }
-  .title-wrap h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
-  .title-wrap p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .month-switch {
+  .title-wrap { min-width: 0; }
+  .title-wrap h1 {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    white-space: nowrap;
+  }
+  .title-wrap p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .seg {
     display: inline-flex;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 12px;
+    flex: 0 0 auto;
     padding: 3px;
-    gap: 3px;
+    gap: 2px;
+    border-radius: 12px;
+    background: var(--seg);
   }
   .month-btn {
-    border: none;
+    border: 0;
     background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    padding: 7px 12px;
+    padding: 6px 11px;
     border-radius: 9px;
     cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   }
   .month-btn.active {
-    background: var(--accent);
-    color: #fff;
+    background: var(--seg-on);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(15,35,70,0.16);
   }
 
   .tabs {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 14px;
+    gap: 2px;
+    margin-top: 10px;
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--seg);
   }
   .tab-btn {
-    border: 1px solid var(--line);
-    background: var(--card);
+    border: 0;
+    background: transparent;
     color: var(--muted);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 10px 6px;
-    border-radius: 12px;
+    letter-spacing: -0.3px;
+    padding: 8px 2px;
+    border-radius: 11px;
     cursor: pointer;
-    text-align: center;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   }
   .tab-btn.active {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--seg-on);
+    color: var(--ink);
+    font-weight: 800;
+    box-shadow: 0 1px 4px rgba(15,35,70,0.16);
   }
 
-  .grid-2 {
+  /* ---------- Bento grid ---------- */
+  .bento {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  @media (min-width: 760px) {
-    .grid-2 { grid-template-columns: 1fr 1fr; }
-  }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
-  @media (min-width: 760px) {
-    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-tile);
+    padding: 14px 15px 15px;
+    background: var(--tile);
+    border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--shadow-tile);
+    min-width: 0;
   }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 16px;
-    box-shadow: var(--shadow);
-    margin-bottom: 12px;
-  }
-  .card h2 {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    display: flex;
+  .tile-label {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: -0.2px;
   }
-  .kpi-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 13px 14px;
-    box-shadow: var(--shadow);
+  .tile-label em { font-style: normal; font-weight: 600; opacity: 0.7; }
+  .tile-val {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; letter-spacing: -0.4px; }
-  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
-  .badge {
-    display: inline-block;
+  .tile-sub {
     font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.4;
+    word-break: keep-all;
   }
-  .b-blue { background: var(--accent-soft); color: var(--accent); }
-  .b-green { background: var(--green-soft); color: var(--green); }
-  .b-orange { background: var(--orange-soft); color: var(--orange); }
-  .b-red { background: var(--red-soft); color: var(--red); }
-  .b-purple { background: var(--purple-soft); color: var(--purple); }
-
-  /* Budget bar */
-  .budget-row {
+  .tile-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
-    margin-bottom: 8px;
+  }
+  .pct-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--blue-ink);
+    background: var(--blue-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pct-chip.warn { color: var(--amber); background: var(--amber-soft); }
+  .pct-chip.over { color: var(--red); background: var(--red-soft); }
+
+  /* Hero tile */
+  .hero {
+    grid-column: 1 / -1;
+    padding: 18px 18px 16px;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.20);
+    background:
+      linear-gradient(150deg, #17253f 0%, #22406f 54%, #2d5da6 100%);
+    box-shadow: 0 20px 42px rgba(24,44,80,0.30), inset 0 1px 0 rgba(255,255,255,0.26);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -110px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(120,196,255,0.55), transparent 66%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -60px;
+    bottom: -130px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(150,140,255,0.42), transparent 68%);
+  }
+  .hero > * { position: relative; z-index: 2; }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1px;
+    color: rgba(255,255,255,0.74);
+  }
+  .hero-chip {
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.26);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  .hero-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-top: 8px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+    line-height: 1.12;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 2px 16px rgba(0,20,60,0.25);
+  }
+  .hero-amount em {
+    font-style: normal;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    opacity: 0.82;
+  }
+  .hero-meta {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .hero-stats > div { min-width: 0; }
+  .hero-stats span {
+    display: block;
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.62);
+    font-weight: 600;
+  }
+  .hero-stats strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* wide bento tiles */
+  .tile-wide { grid-column: 1 / -1; }
+
+  /* budget tile */
+  .budget-edit {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-top: 2px;
   }
   .budget-input {
-    width: 120px;
-    padding: 5px 8px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: var(--bg);
-    color: var(--text);
+    border: 0;
+    background: transparent;
+    color: var(--ink);
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: right;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    outline: none;
+    -moz-appearance: textfield;
+    appearance: textfield;
   }
+  .budget-input::-webkit-outer-spin-button,
+  .budget-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .budget-input:focus { color: var(--blue-ink); }
+  .won-suffix { font-size: 13px; font-weight: 700; color: var(--muted); flex: 0 0 auto; }
+  .budget-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .budget-remain {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .budget-remain.over { color: var(--red); }
+
   .progress-track {
     width: 100%;
-    height: 10px;
-    background: var(--bg);
+    height: 9px;
+    background: var(--track);
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid var(--line);
+    margin-top: 10px;
   }
   .progress-fill {
     height: 100%;
-    background: var(--accent);
     border-radius: 999px;
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #66b3ff, var(--blue));
+    transition: width 0.35s ease;
   }
-  .progress-fill.warn { background: var(--orange); }
-  .progress-fill.over { background: var(--red); }
+  .progress-fill.warn { background: linear-gradient(90deg, #ffc46b, var(--amber)); }
+  .progress-fill.over { background: linear-gradient(90deg, #ff9aa4, var(--red)); }
 
-  /* Weekly bar chart */
+  /* subscription pills inside bento tile */
+  .sub-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .sub-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    background: var(--seg);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+  .sub-pill b { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Flat content cards ---------- */
+  .card {
+    background: var(--glass-strong);
+    border: 1px solid var(--hair);
+    border-radius: var(--r-card);
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 12px;
+    min-width: 0;
+  }
+  .card h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.35px;
+    margin-bottom: 12px;
+  }
+  .card h2 .hint {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.3;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .grid-2 > * { min-width: 0; }
+  @media (min-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-2 .card { margin-bottom: 0; }
+  }
+
+  /* weekly bars */
   .week-bars {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
-    height: 155px;
-    padding-top: 22px;
+    gap: 6px;
+    height: 158px;
+    padding-top: 24px;
   }
   .week-col {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
     justify-content: flex-end;
     cursor: pointer;
-    padding: 4px 2px;
-    border-radius: 10px;
+    padding: 5px 2px;
+    border-radius: 14px;
     border: 1.5px solid transparent;
-    transition: background 0.15s, border-color 0.15s;
+    transition: background 0.16s ease, border-color 0.16s ease;
   }
-  .week-col:hover { background: var(--bg); }
   .week-col.selected {
-    background: var(--accent-soft);
-    border-color: var(--accent);
+    background: var(--blue-soft);
+    border-color: rgba(10,132,255,0.45);
   }
-  .week-amt { font-size: 10px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-align: center; }
+  .week-amt {
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   .week-bar {
     width: 100%;
-    max-width: 44px;
-    border-radius: 8px 8px 4px 4px;
-    background: var(--accent);
-    min-height: 6px;
-    transition: height 0.3s;
+    max-width: 34px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #8dc0ff 0%, #0a84ff 100%);
+    min-height: 8px;
+    box-shadow: 0 4px 10px rgba(10,132,255,0.22);
+    transition: height 0.35s ease;
   }
-  .week-bar.cur { background: var(--green); }
-  .week-lbl { font-size: 11px; font-weight: 600; color: var(--text); margin-top: 6px; text-align: center; }
-  .week-cnt { font-size: 10px; color: var(--muted); }
+  .week-bar.cur {
+    background: linear-gradient(180deg, #63e3c4 0%, #00b48c 100%);
+    box-shadow: 0 4px 10px rgba(0,180,140,0.24);
+  }
+  .week-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 7px;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: -0.4px;
+  }
+  .week-cnt { font-size: 9.5px; color: var(--muted); font-weight: 600; }
   .week-detail {
-    margin-top: 12px;
+    margin-top: 14px;
     padding-top: 12px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--hair);
   }
   .week-detail-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    font-size: 13px;
-    font-weight: 700;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
   }
   .week-close-btn {
-    border: 1px solid var(--line);
-    background: var(--bg);
-    color: var(--muted);
+    border: 1px solid var(--hair);
+    background: var(--seg);
+    color: var(--ink-2);
+    font-family: inherit;
     font-size: 11px;
     font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
     cursor: pointer;
+    flex: 0 0 auto;
   }
 
-  /* Horizontal bars */
-  .hbar-item { margin-bottom: 10px; }
+  /* horizontal bars */
+  .hbar-item { margin-bottom: 11px; }
   .hbar-item:last-child { margin-bottom: 0; }
   .hbar-head {
     display: flex;
     justify-content: space-between;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 4px;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: -0.2px;
   }
+  .hbar-head span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbar-head span:last-child { color: var(--muted); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .hbar-track {
     height: 8px;
-    background: var(--bg);
+    background: var(--track);
     border-radius: 999px;
     overflow: hidden;
   }
-  .hbar-fill { height: 100%; border-radius: 999px; }
+  .hbar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
 
-  /* Filter & List */
+  /* insights */
+  .insight-list { display: flex; flex-direction: column; gap: 8px; }
+  .insight-box {
+    padding: 12px 13px;
+    border-radius: 15px;
+    background: var(--seg);
+    border: 1px solid transparent;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    word-break: keep-all;
+  }
+  .insight-box strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  /* filters, form, list */
   .filter-row {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 10px;
+    margin-bottom: 11px;
   }
   .search-input, .select-input {
-    padding: 8px 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--bg);
-    color: var(--text);
+    padding: 9px 11px;
+    border: 1px solid var(--hair);
+    border-radius: 12px;
+    background: var(--seg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .search-input:focus, .select-input:focus { border-color: rgba(10,132,255,0.5); background: var(--glass-strong); }
+  .search-input { flex: 1; min-width: 140px; }
+  .select-input {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%2378869a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    padding-right: 28px;
+  }
+
+  .add-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .add-form > * { min-width: 0; width: 100%; }
+  .add-form .full { grid-column: 1 / -1; }
+  .btn-primary {
+    border: 0;
+    background: linear-gradient(135deg, #3a9bff, #0a6fe0);
+    color: #fff;
     font-family: inherit;
     font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(10,111,224,0.26);
   }
-  .search-input { flex: 1; min-width: 150px; }
-  .tx-list { display: flex; flex-direction: column; gap: 8px; }
+  .btn-primary:active { transform: translateY(1px); }
+
+  .tx-list { display: flex; flex-direction: column; gap: 7px; }
   .tx-item {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
     padding: 11px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--bg);
+    border: 1px solid var(--hair);
+    border-radius: 14px;
+    background: var(--glass-strong);
   }
+  .tx-item > div:first-child { min-width: 0; }
   .tx-item.refund { opacity: 0.72; border-style: dashed; }
-  .tx-title { font-size: 13.5px; font-weight: 700; word-break: keep-all; }
-  .tx-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .tx-amt { font-size: 14.5px; font-weight: 800; white-space: nowrap; text-align: right; }
+  .tx-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    word-break: keep-all;
+    line-height: 1.4;
+  }
+  .tx-meta {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .tx-amt {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
   .tx-amt.neg { color: var(--green); }
   .del-btn {
-    border: none;
+    border: 0;
     background: transparent;
     color: var(--red);
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-left: 6px;
-  }
-
-  /* Add form */
-  .add-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .add-form > * { min-width: 0; width: 100%; }
-  .add-form .full { grid-column: 1 / -1; }
-  .btn-primary {
-    border: none;
-    background: var(--accent);
-    color: #fff;
     font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 10px 14px;
-    border-radius: 10px;
+    font-size: 10.5px;
+    font-weight: 800;
     cursor: pointer;
+    margin-left: 2px;
+    padding: 0;
   }
 
-  .insight-list { display: flex; flex-direction: column; gap: 8px; }
-  .insight-box {
-    padding: 11px 12px;
-    border-radius: 12px;
-    background: var(--bg);
-    border: 1px solid var(--line);
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+  }
+  .b-blue { background: var(--blue-soft); color: var(--blue-ink); }
+  .b-green { background: var(--green-soft); color: var(--green); }
+  .b-orange { background: var(--amber-soft); color: var(--amber); }
+  .b-red { background: var(--red-soft); color: var(--red); }
+  .b-purple { background: var(--violet-soft); color: var(--violet); }
+
+  /* subscriptions rows */
+  .sub-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sub-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .sub-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(140deg, #4a9dff, #2a6bd6);
+  }
+  .sub-icon.v1 { background: linear-gradient(140deg, #7d8bff, #4b4fd8); }
+  .sub-icon.v2 { background: linear-gradient(140deg, #4fd1b0, #00a37e); }
+  .sub-icon.v3 { background: linear-gradient(140deg, #9aa7b8, #64748b); }
+  .sub-icon.v4 { background: linear-gradient(140deg, #f7b955, #e58e1a); }
+  .sub-icon.v5 { background: linear-gradient(140deg, #f58fa4, #e0506b); }
+  .sub-main { flex: 1; min-width: 0; }
+  .sub-name {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.25px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sub-meta { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .sub-amt {
     font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -0.3px;
   }
-  .insight-box strong { display: block; margin-bottom: 2px; font-size: 13.5px; }
-
-  .sub-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .sub-table th, .sub-table td {
-    padding: 9px 6px;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
+  .sub-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hair);
+    font-size: 12.5px;
+    font-weight: 800;
   }
-  .sub-table td.num, .sub-table th.num { text-align: right; font-weight: 700; }
+  .sub-total span { color: var(--muted); font-weight: 700; }
+  .sub-total b { font-size: 16px; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
 
+  /* floating glass action bar */
   .bottom-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
-    background: var(--card);
-    border-top: 1px solid var(--line);
+    z-index: 30;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
     display: flex;
     justify-content: center;
-    gap: 10px;
-    z-index: 20;
+    background: linear-gradient(180deg, rgba(243,246,251,0) 0%, rgba(243,246,251,0.78) 42%, rgba(243,246,251,0.94) 100%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
   .prompt-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-    background: var(--accent);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 12px;
+    gap: 6px;
     width: 100%;
     max-width: 480px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.34);
+    background: linear-gradient(135deg, rgba(58,155,255,0.96), rgba(10,111,224,0.96));
+    box-shadow: var(--shadow-float);
   }
+  @media (prefers-color-scheme: dark) {
+    .bottom-bar { background: linear-gradient(180deg, rgba(11,15,22,0) 0%, rgba(11,15,22,0.78) 42%, rgba(11,15,22,0.94) 100%); }
+  }
+
   .hidden { display: none !important; }
+
+  @media (min-width: 820px) {
+    body { padding-left: 22px; padding-right: 22px; }
+    .chrome { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
+    .bento { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .hero { grid-column: span 2; }
+    .bento > .tile:nth-of-type(2), .bento > .tile:nth-of-type(3) { grid-column: span 1; }
+    .tile-wide { grid-column: span 2; }
+    .hero-amount { font-size: 38px; }
+    .week-bars { height: 190px; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <div class="title-wrap">
-      <h1>💳 봉자 님 스마트 가계부</h1>
-      <p>기준: 2026-11-01 ~ 12-16 12:31 메일함 정산 + 직접 입력 지출</p>
+  <div class="chrome">
+    <div class="chrome-row">
+      <div class="title-wrap">
+        <h1>스마트 가계부</h1>
+        <p>12/16 12:31 메일함 정산 기준 · 직접 입력 포함</p>
+      </div>
+      <div class="seg" role="tablist" aria-label="조회 기간">
+        <button class="month-btn active" data-period="2026-12">12월</button>
+        <button class="month-btn" data-period="2026-11">11월</button>
+        <button class="month-btn" data-period="all">전체</button>
+      </div>
     </div>
-    <div class="month-switch" role="tablist">
-      <button class="month-btn active" data-period="2026-12">12월</button>
-      <button class="month-btn" data-period="2026-11">11월</button>
-      <button class="month-btn" data-period="all">전체</button>
+    <div class="tabs" role="tablist" aria-label="가계부 탭">
+      <button class="tab-btn active" data-tab="overview">요약·주간</button>
+      <button class="tab-btn" data-tab="pattern">소비패턴</button>
+      <button class="tab-btn" data-tab="list">결제내역</button>
+      <button class="tab-btn" data-tab="subs">고정구독</button>
     </div>
-  </header>
-
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="overview">📊 요약·주간</button>
-    <button class="tab-btn" data-tab="pattern">🔍 소비패턴</button>
-    <button class="tab-btn" data-tab="list">🧾 결제내역</button>
-    <button class="tab-btn" data-tab="subs">🔁 고정구독</button>
   </div>
 
   <!-- TAB 1: OVERVIEW -->
   <section id="tab-overview">
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="bento" id="kpiGrid">
+      <div class="tile hero">
+        <div class="hero-top">
+          <span class="hero-label">총 순지출</span>
+          <span class="hero-chip" id="heroCount">26건</span>
+        </div>
+        <div class="hero-amount"><span id="heroAmount">725,998</span><em>원</em></div>
+        <p class="hero-meta" id="heroMeta"></p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
 
-    <div class="card">
-      <h2>
-        <span>🎯 월간 목표 예산</span>
-        <span class="badge b-blue" id="budgetPctBadge">0%</span>
-      </h2>
-      <div class="budget-row">
-        <span>목표 금액 설정</span>
-        <div>
-          <input type="number" id="budgetInput" class="budget-input" step="10000" min="0"> 원
+      <div class="tile">
+        <span class="tile-label">건당 평균 결제</span>
+        <div class="tile-val" id="kpiAvg">-</div>
+        <div class="tile-sub">실결제 0원 캐시·쿠폰 제외</div>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">최고 단건 지출</span>
+        <div class="tile-val" id="kpiMax">-</div>
+        <div class="tile-sub" id="kpiMaxSub">-</div>
+      </div>
+
+      <div class="tile tile-wide">
+        <div class="tile-head">
+          <span class="tile-label">월간 목표 예산</span>
+          <span class="pct-chip" id="budgetPctBadge">0% 사용</span>
+        </div>
+        <div class="budget-line">
+          <div class="budget-edit">
+            <input type="number" id="budgetInput" class="budget-input" step="10000" min="0" inputmode="numeric" aria-label="월간 목표 예산">
+            <span class="won-suffix">원</span>
+          </div>
+          <span class="budget-remain" id="budgetHint"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="budgetFill" style="width:0%"></div>
         </div>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="budgetFill" style="width:0%"></div>
+
+      <div class="tile tile-wide">
+        <div class="tile-head">
+          <span class="tile-label">고정 구독료 <em>월</em></span>
+          <span class="pct-chip" style="color:var(--violet);background:var(--violet-soft)">활성 5건</span>
+        </div>
+        <div class="tile-val">90,390원</div>
+        <div class="sub-pills">
+          <span class="sub-pill">X Premium <b>48,000</b></span>
+          <span class="sub-pill">3PACK <b>21,500</b></span>
+          <span class="sub-pill">iCloud+ <b>11,100</b></span>
+          <span class="sub-pill">쿠팡 와우 <b>7,890</b></span>
+          <span class="sub-pill">컬리 멤버스 <b>1,900</b></span>
+        </div>
       </div>
-      <p class="kpi-sub" id="budgetHint" style="margin-top:8px;"></p>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h2><span>📅 주차별 지출 추이</span><span class="kpi-sub">막대를 누르면 상세 내역 표시</span></h2>
+        <h2><span>주차별 지출 추이</span><span class="hint">막대를 누르면<br>상세 내역 표시</span></h2>
         <div class="week-bars" id="weekBars"></div>
         <div id="weekDetail" class="week-detail hidden"></div>
       </div>
 
       <div class="card">
-        <h2><span>💡 핵심 소비 인사이트</span></h2>
+        <h2><span>핵심 소비 인사이트</span></h2>
         <div class="insight-list" id="insightList"></div>
       </div>
     </div>
@@ -458,21 +930,21 @@
   <section id="tab-pattern" class="hidden">
     <div class="grid-2">
       <div class="card">
-        <h2><span>🗂️ 카테고리별 지출 비중</span></h2>
+        <h2><span>카테고리별 지출 비중</span></h2>
         <div id="catBars"></div>
       </div>
       <div class="card">
-        <h2><span>🏪 주요 가맹점 TOP 8</span></h2>
+        <h2><span>주요 가맹점 TOP 8</span></h2>
         <div id="merchantBars"></div>
       </div>
     </div>
-    <div class="grid-2">
+    <div class="grid-2" style="margin-top:12px">
       <div class="card">
-        <h2><span>💳 결제수단 · 계정별 비중</span></h2>
+        <h2><span>결제수단 · 계정별 비중</span></h2>
         <div id="methodBars"></div>
       </div>
       <div class="card">
-        <h2><span>📆 요일별 소비 패턴</span></h2>
+        <h2><span>요일별 소비 패턴</span></h2>
         <div id="weekdayBars"></div>
       </div>
     </div>
@@ -482,12 +954,12 @@
   <section id="tab-list" class="hidden">
     <div class="card">
       <h2>
-        <span>➕ 직접 지출 추가</span>
-        <span class="kpi-sub">메일에 없는 현금·오프라인 지출</span>
+        <span>직접 지출 추가</span>
+        <span class="hint">메일에 없는<br>현금·오프라인 지출</span>
       </h2>
       <form class="add-form" id="addForm">
         <input type="date" id="addDate" class="select-input" required>
-        <input type="number" id="addAmount" class="select-input" placeholder="금액 (원)" min="1" required>
+        <input type="number" id="addAmount" class="select-input" placeholder="금액 (원)" min="1" inputmode="numeric" required>
         <input type="text" id="addTitle" class="select-input full" placeholder="가맹점 / 내용 (예: 동네 마트 장보기)" required>
         <select id="addCat" class="select-input">
           <option value="식품·배달">식품·배달</option>
@@ -504,7 +976,7 @@
     </div>
 
     <div class="card">
-      <h2><span>🧾 상세 결제 내역</span><span class="kpi-sub" id="listCountLabel">0건</span></h2>
+      <h2><span>상세 결제 내역</span><span class="hint" id="listCountLabel">0건</span></h2>
       <div class="filter-row">
         <input type="text" id="searchInput" class="search-input" placeholder="가맹점·상품명 검색">
         <select id="catFilter" class="select-input">
@@ -522,32 +994,59 @@
   <!-- TAB 4: SUBSCRIPTIONS -->
   <section id="tab-subs" class="hidden">
     <div class="card">
-      <h2>
-        <span>🔁 활성 정기구독 5건</span>
-        <span class="badge b-purple">월 90,390원</span>
-      </h2>
-      <table class="sub-table">
-        <thead>
-          <tr><th>서비스</th><th>갱신일</th><th class="num">월 구독료</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>X Premium (Grok)</strong><br><span class="kpi-sub">Apple 인앱 · 11/29 인상</span></td><td>매월 30일</td><td class="num">48,000원</td></tr>
-          <tr><td><strong>디즈니+ · 티빙 · 웨이브 3PACK</strong><br><span class="kpi-sub">네이버페이 자동결제</span></td><td>매월 28일</td><td class="num">21,500원</td></tr>
-          <tr><td><strong>Apple iCloud+ 2TB</strong><br><span class="kpi-sub">가족 사진·백업</span></td><td>매월 4일</td><td class="num">11,100원</td></tr>
-          <tr><td><strong>쿠팡 와우 멤버십</strong><br><span class="kpi-sub">쿠페이(현대카드)</span></td><td>매월 1일</td><td class="num">7,890원</td></tr>
-          <tr><td><strong>컬리 멤버스</strong><br><span class="kpi-sub">월간 정기결제</span></td><td>매월 1일</td><td class="num">1,900원</td></tr>
-        </tbody>
-      </table>
+      <h2><span>활성 정기구독 5건</span><span class="badge b-purple">월 90,390원</span></h2>
+      <div class="sub-row">
+        <div class="sub-icon">X</div>
+        <div class="sub-main">
+          <div class="sub-name">X Premium (Grok)</div>
+          <div class="sub-meta">매월 30일 · Apple 인앱 · 11/29 인상</div>
+        </div>
+        <div class="sub-amt">48,000원</div>
+      </div>
+      <div class="sub-row">
+        <div class="sub-icon v1">D</div>
+        <div class="sub-main">
+          <div class="sub-name">디즈니+ · 티빙 · 웨이브 3PACK</div>
+          <div class="sub-meta">매월 28일 · 네이버페이 자동결제</div>
+        </div>
+        <div class="sub-amt">21,500원</div>
+      </div>
+      <div class="sub-row">
+        <div class="sub-icon v3">i</div>
+        <div class="sub-main">
+          <div class="sub-name">Apple iCloud+ 2TB</div>
+          <div class="sub-meta">매월 4일 · 가족 사진·백업</div>
+        </div>
+        <div class="sub-amt">11,100원</div>
+      </div>
+      <div class="sub-row">
+        <div class="sub-icon v4">C</div>
+        <div class="sub-main">
+          <div class="sub-name">쿠팡 와우 멤버십</div>
+          <div class="sub-meta">매월 1일 · 쿠페이(현대카드)</div>
+        </div>
+        <div class="sub-amt">7,890원</div>
+      </div>
+      <div class="sub-row">
+        <div class="sub-icon v5">K</div>
+        <div class="sub-main">
+          <div class="sub-name">컬리 멤버스</div>
+          <div class="sub-meta">매월 1일 · 월간 정기결제</div>
+        </div>
+        <div class="sub-amt">1,900원</div>
+      </div>
+      <div class="sub-total"><span>월 합계</span><b>90,390원</b></div>
     </div>
+
     <div class="card">
-      <h2><span>📌 구독 정리 현황</span></h2>
+      <h2><span>구독 정리 현황</span></h2>
       <div class="insight-list">
         <div class="insight-box">
-          <strong>✅ TVING 베이직(iOS) 월 9,500원 해지·환불 완료</strong>
+          <strong>TVING 베이직(iOS) 월 9,500원 해지·환불 완료</strong>
           11/29 Apple 신용전표로 9,500원 전액 환불 확정, 3PACK 번들로 통합됐습니다.
         </div>
         <div class="insight-box">
-          <strong>⏸️ Netflix 멤버십 보류 중</strong>
+          <strong>Netflix 멤버십 보류 중</strong>
           11/23 결제 미처리로 해지 상태(10개월 내 재시작 시 프로필 유지).
         </div>
       </div>
@@ -661,13 +1160,14 @@ const WEEK_BUCKETS = [
 ];
 
 const won = n => Number(n).toLocaleString("ko-KR") + "원";
+const num = n => Number(n).toLocaleString("ko-KR");
 
 function getCustomTx() {
   const list = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith("tx_custom_")) {
-      try { list.push(JSON.parse(localStorage.getItem(k))); } catch {}
+      try { list.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
     }
   }
   return list;
@@ -700,39 +1200,35 @@ function renderKPIs(txs) {
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
-  document.getElementById("kpiGrid").innerHTML = `
-    <div class="kpi-card">
-      <div class="kpi-label">총 순지출 (${posTx.length}건)</div>
-      <div class="kpi-val">${won(net)}</div>
-      <div class="kpi-sub">${compText}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">건당 평균 결제</div>
-      <div class="kpi-val">${won(avg)}</div>
-      <div class="kpi-sub">실결제 0원 캐시·쿠폰 제외</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">최고 단건 지출</div>
-      <div class="kpi-val">${won(maxTx.amt)}</div>
-      <div class="kpi-sub">${maxTx.title.slice(0, 18)}${maxTx.title.length>18?"…":""}</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">고정 구독료 (월)</div>
-      <div class="kpi-val">90,390원</div>
-      <div class="kpi-sub">활성 5건 (X·디즈니+·iCloud+ 등)</div>
-    </div>
+  document.getElementById("heroCount").textContent = posTx.length + "건";
+  document.getElementById("heroAmount").textContent = num(net);
+  document.getElementById("heroMeta").textContent = compText;
+
+  const payDays = new Set(posTx.map(t => t.date)).size || 1;
+  const perDay = Math.round(net / payDays);
+  document.getElementById("heroStats").innerHTML = `
+    <div><span>결제한 날</span><strong>${payDays}일</strong></div>
+    <div><span>결제일 하루 평균</span><strong>${won(perDay)}</strong></div>
   `;
+
+  document.getElementById("kpiAvg").textContent = won(avg);
+  document.getElementById("kpiMax").textContent = won(maxTx.amt);
+  document.getElementById("kpiMaxSub").textContent =
+    maxTx.title.length > 20 ? maxTx.title.slice(0, 20) + "…" : maxTx.title;
 
   const budget = getBudget();
   document.getElementById("budgetInput").value = budget;
   const pct = budget > 0 ? Math.round((net / budget) * 100) : 0;
-  document.getElementById("budgetPctBadge").textContent = pct + "% 사용";
+  const badge = document.getElementById("budgetPctBadge");
+  badge.textContent = pct + "% 사용";
+  badge.className = "pct-chip" + (pct >= 100 ? " over" : pct >= 80 ? " warn" : "");
   const fill = document.getElementById("budgetFill");
   fill.style.width = Math.min(100, Math.max(0, pct)) + "%";
   fill.className = "progress-fill" + (pct >= 100 ? " over" : pct >= 80 ? " warn" : "");
   const remain = budget - net;
-  document.getElementById("budgetHint").textContent =
-    remain >= 0 ? `남은 예산 ${won(remain)}` : `목표 예산보다 ${won(-remain)} 초과했어요`;
+  const hint = document.getElementById("budgetHint");
+  hint.textContent = remain >= 0 ? `남은 예산 ${won(remain)}` : `${won(-remain)} 초과`;
+  hint.className = "budget-remain" + (remain < 0 ? " over" : "");
 }
 
 function renderWeeks() {
@@ -741,17 +1237,17 @@ function renderWeeks() {
     const items = all.filter(t => t.date >= b.start && t.date <= b.end);
     const posItems = items.filter(t => t.amt > 0);
     const netAmt = items.reduce((s, t) => s + t.amt, 0);
-    return { ...b, idx, items, amt: netAmt, cnt: posItems.length };
+    return Object.assign({}, b, { idx, items, amt: netAmt, cnt: posItems.length });
   });
   const maxA = Math.max(1, ...sums.map(s => s.amt));
   document.getElementById("weekBars").innerHTML = sums.map(s => {
-    const h = Math.max(6, Math.round((s.amt / maxA) * 95));
+    const h = Math.max(8, Math.round((s.amt / maxA) * 96));
     const short = s.amt >= 10000 ? Math.round(s.amt / 10000) + "만" : s.amt.toLocaleString();
     const isSel = selectedWeekIdx === s.idx;
     return `
       <div class="week-col ${isSel ? "selected" : ""}" onclick="toggleWeekDetail(${s.idx})">
         <div class="week-amt">${short}</div>
-        <div class="week-bar ${s.cur?"cur":""}" style="height:${h}px"></div>
+        <div class="week-bar ${s.cur ? "cur" : ""}" style="height:${h}px"></div>
         <div class="week-lbl">${s.lbl}</div>
         <div class="week-cnt">${s.cnt}건</div>
       </div>
@@ -768,7 +1264,7 @@ function renderWeeks() {
   detailEl.classList.remove("hidden");
   detailEl.innerHTML = `
     <div class="week-detail-head">
-      <span>📌 ${w.lbl} (${w.sub}) · ${w.cnt}건 / ${won(w.amt)}</span>
+      <span>${w.lbl} (${w.sub}) · ${w.cnt}건 / ${won(w.amt)}</span>
       <button class="week-close-btn" onclick="toggleWeekDetail(${w.idx})">닫기</button>
     </div>
     <div class="tx-list">
@@ -784,7 +1280,7 @@ function renderWeeks() {
           </div>
           <div class="tx-amt ${t.amt < 0 ? "neg" : ""}">${t.amt < 0 ? "-" + won(-t.amt) : won(t.amt)}</div>
         </div>
-      `).join("") : `<p class="kpi-sub">결제 내역이 없습니다.</p>`}
+      `).join("") : `<p class="tile-sub">결제 내역이 없습니다.</p>`}
     </div>
   `;
 }
@@ -803,19 +1299,19 @@ function renderInsights(txs) {
 
   document.getElementById("insightList").innerHTML = `
     <div class="insight-box">
-      <strong>🍽️ 식품·장보기·배달 비중 ${foodPct}% (${won(food)})</strong>
+      <strong>식품·장보기·배달 비중 ${foodPct}% (${won(food)})</strong>
       식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 아기선물 등 육아·선물 지출 70,600원이 더해져 식비 비중이 ${foodPct}%로 내려왔습니다.
     </div>
     <div class="insight-box">
-      <strong>📦 쿠팡·쿠팡이츠 의존도 ${coupangPct}% (${won(coupang)})</strong>
+      <strong>쿠팡·쿠팡이츠 의존도 ${coupangPct}% (${won(coupang)})</strong>
       로켓배송 생필품과 쿠팡이츠 배달이 가장 자주 결제되는 채널입니다.
     </div>
     <div class="insight-box">
-      <strong>🔁 구독 고정비 월 90,390원</strong>
+      <strong>구독 고정비 월 90,390원</strong>
       TVING 9,500원 환불·정리 후 X Premium(48,000원)과 디즈니+ 3PACK(21,500원) 비중이 가장 커요.
     </div>
     <div class="insight-box">
-      <strong>🎁 현금 유출 0원 결제 (집계 제외)</strong>
+      <strong>현금 유출 0원 결제 (집계 제외)</strong>
       12/06 라라스윗 29,900원·12/10 18:48 네이버페이 40,900원은 포인트 전액 결제, 12/09 네이버 웹툰 «일진담당일진» 210화는 쿠키 3개로 결제했어요.
     </div>
   `;
@@ -823,16 +1319,16 @@ function renderInsights(txs) {
 
 function renderHBarGroup(elId, entries, total, colors) {
   const el = document.getElementById(elId);
-  if (!entries.length) { el.innerHTML = `<p class="kpi-sub">표시할 내역이 없습니다.</p>`; return; }
+  if (!entries.length) { el.innerHTML = `<p class="tile-sub">표시할 내역이 없습니다.</p>`; return; }
   const maxVal = entries[0][1] || 1;
   el.innerHTML = entries.map(([name, val], i) => {
     const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-    const w = Math.max(4, Math.round((val / maxVal) * 100));
+    const w = Math.max(5, Math.round((val / maxVal) * 100));
     const color = colors[i % colors.length];
     return `
       <div class="hbar-item">
         <div class="hbar-head"><span>${name}</span><span>${won(val)} (${pct}%)</span></div>
-        <div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:${color}"></div></div>
+        <div class="hbar-track"><div class="hbar-fill" style="width:${w}%;background:linear-gradient(90deg,${color}99,${color})"></div></div>
       </div>
     `;
   }).join("");
@@ -846,19 +1342,19 @@ function renderPatterns(txs) {
     pos.forEach(t => { const k = keyFn(t); m[k] = (m[k] || 0) + t.amt; });
     return Object.entries(m).sort((a, b) => b[1] - a[1]);
   };
-  const palette = ["#3182f6", "#00b47d", "#f59e0b", "#7c3aed", "#f04452", "#06b6d4", "#ec4899", "#64748b"];
+  const palette = ["#0a84ff", "#00b48c", "#e8901c", "#7b61ff", "#ef4a5a", "#06b6d4", "#ec4899", "#64748b"];
   renderHBarGroup("catBars", groupSum(t => t.cat), total, palette);
   renderHBarGroup("merchantBars", groupSum(t => t.merchant).slice(0, 8), total, palette);
-  renderHBarGroup("methodBars", groupSum(t => t.method.includes("현대카드") ? "현대카드(쿠페이·PG·Apple)" : t.method.includes("네이버") ? "네이버페이" : t.method), total, ["#3182f6", "#00b47d", "#7c3aed", "#f59e0b"]);
+  renderHBarGroup("methodBars", groupSum(t => t.method.includes("현대카드") ? "현대카드(쿠페이·PG·Apple)" : t.method.includes("네이버") ? "네이버페이" : t.method), total, ["#0a84ff", "#00b48c", "#7b61ff", "#e8901c"]);
 
   const days = ["일", "월", "화", "수", "목", "금", "토"];
-  const dayMap = {0:0,1:0,2:0,3:0,4:0,5:0,6:0};
+  const dayMap = {0:0, 1:0, 2:0, 3:0, 4:0, 5:0, 6:0};
   pos.forEach(t => {
     const d = new Date(t.date + "T12:00:00").getDay();
     dayMap[d] += t.amt;
   });
   const dayEntries = Object.entries(dayMap).map(([d, v]) => [days[d] + "요일", v]).sort((a, b) => b[1] - a[1]);
-  renderHBarGroup("weekdayBars", dayEntries, total, ["#3182f6", "#00b47d", "#f59e0b", "#7c3aed", "#06b6d4", "#ec4899", "#64748b"]);
+  renderHBarGroup("weekdayBars", dayEntries, total, ["#0a84ff", "#00b48c", "#e8901c", "#7b61ff", "#06b6d4", "#ec4899", "#64748b"]);
 }
 
 function renderList(txs) {
@@ -872,7 +1368,7 @@ function renderList(txs) {
   document.getElementById("listCountLabel").textContent = filtered.length + "건";
   const el = document.getElementById("txList");
   if (!filtered.length) {
-    el.innerHTML = `<p class="kpi-sub">조건에 맞는 결제 내역이 없습니다.</p>`;
+    el.innerHTML = `<p class="tile-sub">조건에 맞는 결제 내역이 없습니다.</p>`;
     return;
   }
   el.innerHTML = filtered.map(t => `
@@ -910,6 +1406,7 @@ document.querySelectorAll(".month-btn").forEach(btn => {
     document.querySelectorAll(".month-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     currentPeriod = btn.dataset.period;
+    selectedWeekIdx = null;
     renderAll();
   });
 });
@@ -922,6 +1419,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     ["overview", "pattern", "list", "subs"].forEach(id => {
       document.getElementById("tab-" + id).classList.toggle("hidden", id !== currentTab);
     });
+    if (currentTab === "overview") window.scrollTo({ top: 0, behavior: "smooth" });
   });
 });
 
