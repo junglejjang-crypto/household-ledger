@@ -841,7 +841,7 @@
     <div class="chrome-row">
       <div class="title-wrap">
         <h1>스마트 가계부</h1>
-        <p>12/17 18:08 메일함 정산</p>
+        <p>12/17 22:45 메일함 정산</p>
       </div>
       <div class="seg" role="tablist" aria-label="조회 기간">
         <button class="month-btn active" data-period="2026-12">12월</button>
@@ -863,9 +863,9 @@
       <div class="tile hero">
         <div class="hero-top">
           <span class="hero-label">총 순지출</span>
-          <span class="hero-chip" id="heroCount">29건</span>
+          <span class="hero-chip" id="heroCount">31건</span>
         </div>
-        <div class="hero-amount"><span id="heroAmount">1,263,268</span><em>원</em></div>
+        <div class="hero-amount"><span id="heroAmount">1,338,628</span><em>원</em></div>
         <p class="hero-meta" id="heroMeta"></p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
@@ -1062,7 +1062,9 @@
 
 <script>
 const BASE_TX = [
-  // 12월 (29건)
+  // 12월 (31건)
+  {id:"12-31", date:"2026-12-17", time:"22:45", title:"쿠팡 — 베이비본죽 고구마말랭이 롱스틱 말랑구마 고구마맛 4개 50g", merchant:"쿠팡·쿠팡이츠", cat:"생활·육아", method:"현대카드(KCP)", amt:12420},
+  {id:"12-30", date:"2026-12-17", time:"22:43", title:"쿠팡 — AUREX TY-KCR1 라디오 블랙", merchant:"쿠팡·쿠팡이츠", cat:"생활·육아", method:"현대카드(NICE)", amt:62940},
   {id:"12-29", date:"2026-12-17", time:"18:08", title:"안녕하세요치과의원 — 진료비", merchant:"안녕하세요치과의원", cat:"의료·건강", method:"네이버페이", amt:445500},
   {id:"12-28", date:"2026-12-17", time:"10:55", title:"쿠팡이츠 — 프리미엄 부대찌개 3인분·한돈제육볶음 2인분·학예당식혜", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KCP)", amt:34800},
   {id:"12-27", date:"2026-12-17", time:"08:32", title:"Bullsone공식몰 — 유막제거 티슈·불스원샷 1+1·스노우체인 스프레이", merchant:"Bullsone공식몰", cat:"생활·육아", method:"네이버페이", amt:56970},
@@ -1204,7 +1206,7 @@ function renderKPIs(txs) {
   const maxTx = posTx.reduce((m, t) => t.amt > m.amt ? t : m, {amt:0, title:"-"});
 
   let compText = "";
-  if (currentPeriod === "2026-12") compText = `12/17 18:08까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
+  if (currentPeriod === "2026-12") compText = `12/17 22:45까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
@@ -1308,7 +1310,7 @@ function renderInsights(txs) {
   document.getElementById("insightList").innerHTML = `
     <div class="insight-box">
       <strong>식품·장보기·배달 비중 ${foodPct}% (${won(food)})</strong>
-      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 아기선물 등 육아·선물 지출 70,600원과 12/17 치과 진료비 445,500원(의료·건강)이 더해져 식비 비중이 ${foodPct}%입니다.
+      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 아기선물·라디오·아기 간식 등 생활·육아 지출 248,990원과 12/17 치과 진료비 445,500원(의료·건강)이 더해져 식비 비중이 ${foodPct}%입니다.
     </div>
     <div class="insight-box">
       <strong>쿠팡·쿠팡이츠 의존도 ${coupangPct}% (${won(coupang)})</strong>
