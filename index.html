@@ -841,7 +841,7 @@
     <div class="chrome-row">
       <div class="title-wrap">
         <h1>스마트 가계부</h1>
-        <p>12/16 12:31 메일함 정산</p>
+        <p>12/17 18:08 메일함 정산</p>
       </div>
       <div class="seg" role="tablist" aria-label="조회 기간">
         <button class="month-btn active" data-period="2026-12">12월</button>
@@ -863,9 +863,9 @@
       <div class="tile hero">
         <div class="hero-top">
           <span class="hero-label">총 순지출</span>
-          <span class="hero-chip" id="heroCount">26건</span>
+          <span class="hero-chip" id="heroCount">29건</span>
         </div>
-        <div class="hero-amount"><span id="heroAmount">725,998</span><em>원</em></div>
+        <div class="hero-amount"><span id="heroAmount">1,263,268</span><em>원</em></div>
         <p class="hero-meta" id="heroMeta"></p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
@@ -967,6 +967,7 @@
         <select id="addCat" class="select-input">
           <option value="식품·배달">식품·배달</option>
           <option value="생활·육아">생활·육아</option>
+          <option value="의료·건강">의료·건강</option>
           <option value="구독·디지털">구독·디지털</option>
           <option value="기타·오프라인">기타·오프라인</option>
         </select>
@@ -986,6 +987,7 @@
           <option value="all">전체 카테고리</option>
           <option value="식품·배달">식품·배달</option>
           <option value="생활·육아">생활·육아</option>
+          <option value="의료·건강">의료·건강</option>
           <option value="구독·디지털">구독·디지털</option>
           <option value="기타·오프라인">기타·오프라인</option>
         </select>
@@ -1060,7 +1062,10 @@
 
 <script>
 const BASE_TX = [
-  // 12월 (26건)
+  // 12월 (29건)
+  {id:"12-29", date:"2026-12-17", time:"18:08", title:"안녕하세요치과의원 — 진료비", merchant:"안녕하세요치과의원", cat:"의료·건강", method:"네이버페이", amt:445500},
+  {id:"12-28", date:"2026-12-17", time:"10:55", title:"쿠팡이츠 — 프리미엄 부대찌개 3인분·한돈제육볶음 2인분·학예당식혜", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(KCP)", amt:34800},
+  {id:"12-27", date:"2026-12-17", time:"08:32", title:"Bullsone공식몰 — 유막제거 티슈·불스원샷 1+1·스노우체인 스프레이", merchant:"Bullsone공식몰", cat:"생활·육아", method:"네이버페이", amt:56970},
   {id:"12-26", date:"2026-12-16", time:"12:31", title:"GS (오프라인)", merchant:"GS", cat:"식품·배달", method:"네이버페이", amt:900},
   {id:"12-25", date:"2026-12-16", time:"11:08", title:"쿠팡 — 리뷰약속 디저트 하와이안 치즈 수제 버거", merchant:"쿠팡·쿠팡이츠", cat:"식품·배달", method:"현대카드(NICE)", amt:29900},
   {id:"12-24", date:"2026-12-15", time:"19:54", title:"포베어 — 아기선물 동물 피규어 4종", merchant:"포베어", cat:"생활·육아", method:"네이버페이 패밀리결제", amt:70600},
@@ -1199,7 +1204,7 @@ function renderKPIs(txs) {
   const maxTx = posTx.reduce((m, t) => t.amt > m.amt ? t : m, {amt:0, title:"-"});
 
   let compText = "";
-  if (currentPeriod === "2026-12") compText = `12/16 12:31까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
+  if (currentPeriod === "2026-12") compText = `12/17 18:08까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
@@ -1303,7 +1308,7 @@ function renderInsights(txs) {
   document.getElementById("insightList").innerHTML = `
     <div class="insight-box">
       <strong>식품·장보기·배달 비중 ${foodPct}% (${won(food)})</strong>
-      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 아기선물 등 육아·선물 지출 70,600원이 더해져 식비 비중이 ${foodPct}%로 내려왔습니다.
+      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 아기선물 등 육아·선물 지출 70,600원과 12/17 치과 진료비 445,500원(의료·건강)이 더해져 식비 비중이 ${foodPct}%입니다.
     </div>
     <div class="insight-box">
       <strong>쿠팡·쿠팡이츠 의존도 ${coupangPct}% (${won(coupang)})</strong>
@@ -1315,7 +1320,7 @@ function renderInsights(txs) {
     </div>
     <div class="insight-box">
       <strong>현금 유출 0원 결제 (집계 제외)</strong>
-      12/06 라라스윗 29,900원·12/10 18:48 네이버페이 40,900원은 포인트 전액 결제, 12/09 네이버 웹툰 «일진담당일진» 210화는 쿠키 3개로 결제했어요.
+      12/06 라라스윗 29,900원·12/10 18:48 네이버페이 40,900원은 포인트 전액 결제, 12/09 네이버 웹툰 «일진담당일진» 210화는 쿠키 3개, 12/17 STOVE 럭키가이 상점 4,000원은 스토브 캐시 전액 결제(최종 0원)예요.
     </div>
   `;
 }
@@ -1441,7 +1446,7 @@ document.getElementById("budgetInput").addEventListener("change", e => {
 document.getElementById("searchInput").addEventListener("input", () => renderList(getFilteredByPeriod()));
 document.getElementById("catFilter").addEventListener("change", () => renderList(getFilteredByPeriod()));
 
-document.getElementById("addDate").value = "2026-12-16";
+document.getElementById("addDate").value = "2026-12-17";
 document.getElementById("addForm").addEventListener("submit", e => {
   e.preventDefault();
   const date = document.getElementById("addDate").value;
