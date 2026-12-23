@@ -848,7 +848,7 @@
     <div class="chrome-row">
       <div class="title-wrap">
         <h1>스마트 가계부</h1>
-        <p>12/22 06:23 메일함 정산</p>
+        <p>12/24 06:40 메일함 정산</p>
       </div>
       <div class="seg" role="tablist" aria-label="조회 기간">
         <button class="month-btn active" data-period="2026-12">12월</button>
@@ -870,9 +870,9 @@
       <div class="tile hero">
         <div class="hero-top">
           <span class="hero-label">총 순지출</span>
-          <span class="hero-chip" id="heroCount">39건</span>
+          <span class="hero-chip" id="heroCount">40건</span>
         </div>
-        <div class="hero-amount"><span id="heroAmount">1,556,843</span><em>원</em></div>
+        <div class="hero-amount"><span id="heroAmount">1,561,943</span><em>원</em></div>
         <p class="hero-meta" id="heroMeta"></p>
         <div class="hero-stats" id="heroStats"></div>
       </div>
@@ -1069,7 +1069,9 @@
 
 <script>
 const BASE_TX = [
-  // 12월 (39건) · 2026-12-22 06:23 반영 — 네이버페이 결제 3건(컬리 20261220NP2613561060 · 정성육포 2026122081971111 · 알오디 20261221NP2620395757)
+  // 12월 (40건) · 2026-12-24 06:40 반영 — 네이버페이 오프라인 결제 1건(시타위커피 20261223NP2651156409)
+  {id:"12-40", date:"2026-12-23", time:"12:33", title:"시타위커피 (오프라인 결제)", merchant:"시타위커피", cat:"식품·배달", method:"네이버페이", amt:5100},
+  // 2026-12-22 06:23 반영 — 네이버페이 결제 3건(컬리 20261220NP2613561060 · 정성육포 2026122081971111 · 알오디 20261221NP2620395757)
   {id:"12-39", date:"2026-12-21", time:"12:01", title:"(주)알오디 — [Best] Shrimp O.G Burger | 쉬림프 O.G 버거 외 1개", merchant:"(주)알오디", cat:"식품·배달", method:"네이버페이", amt:15400},
   {id:"12-38", date:"2026-12-20", time:"22:52", title:"정성육포 — 대용량 저염 부드러운육포 400g", merchant:"정성육포", cat:"식품·배달", method:"네이버페이", amt:39000, memo:"결제 구성: 네이버페이 포인트 38,849원 + 카드 151원 (전액 39,000원 반영)"},
   {id:"12-37", date:"2026-12-20", time:"21:41", title:"컬리 — 제스프리 제주 썬골드키위 540g 외 10종", merchant:"컬리", cat:"식품·배달", method:"네이버페이", amt:89455},
@@ -1222,7 +1224,7 @@ function renderKPIs(txs) {
   const maxTx = posTx.reduce((m, t) => t.amt > m.amt ? t : m, {amt:0, title:"-"});
 
   let compText = "";
-  if (currentPeriod === "2026-12") compText = `2026-12-22 06:23 반영 · 12/21 12:01까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
+  if (currentPeriod === "2026-12") compText = `2026-12-24 06:40 반영 · 12/23 12:33까지 누적 · 11월 전체 1,212,315원의 ${((net / 1212315) * 100).toFixed(1)}%`;
   else if (currentPeriod === "2026-11") compText = "환불 9,500원 차감 순액 기준";
   else compText = "11월 1,212,315원 + 12월 누적";
 
@@ -1327,7 +1329,7 @@ function renderInsights(txs) {
   document.getElementById("insightList").innerHTML = `
     <div class="insight-box">
       <strong>식품·장보기·배달 비중 ${foodPct}% (${won(food)})</strong>
-      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 12/20~21 컬리·정성육포·알오디 143,855원과 아기선물·라디오·아기 간식·비데 물티슈 등 생활·육아 지출 254,850원, 12/17 치과 진료비 445,500원·12/18 경안365약국 8,700원(의료·건강)이 더해져 식비 비중이 ${foodPct}%입니다.
+      식비·배달·장보기가 지출의 핵심 축이에요. 12월에는 12/20~21 컬리·정성육포·알오디 143,855원과 12/23 시타위커피 5,100원, 아기선물·라디오·아기 간식·비데 물티슈 등 생활·육아 지출 254,850원, 12/17 치과 진료비 445,500원·12/18 경안365약국 8,700원(의료·건강)이 더해져 식비 비중이 ${foodPct}%입니다.
     </div>
     <div class="insight-box">
       <strong>쿠팡·쿠팡이츠 의존도 ${coupangPct}% (${won(coupang)})</strong>
@@ -1466,7 +1468,7 @@ document.getElementById("budgetInput").addEventListener("change", e => {
 document.getElementById("searchInput").addEventListener("input", () => renderList(getFilteredByPeriod()));
 document.getElementById("catFilter").addEventListener("change", () => renderList(getFilteredByPeriod()));
 
-document.getElementById("addDate").value = "2026-12-22";
+document.getElementById("addDate").value = "2026-12-24";
 document.getElementById("addForm").addEventListener("submit", e => {
   e.preventDefault();
   const date = document.getElementById("addDate").value;
